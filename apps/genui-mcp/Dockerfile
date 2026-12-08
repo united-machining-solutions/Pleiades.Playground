@@ -3,7 +3,7 @@
 # are built, each to one HTML file. Everything here is plain JavaScript and HTML, so the build
 # stages serve every target architecture; --platform=$BUILDPLATFORM keeps them native on the build
 # machine.
-FROM --platform=$BUILDPLATFORM node:26.13-alpine3.24 AS workspace
+FROM --platform=$BUILDPLATFORM node:26.14-alpine3.24 AS workspace
 WORKDIR /repo
 COPY . .
 # pnpm in the version that package.json names as "packageManager".
@@ -19,7 +19,7 @@ FROM workspace AS build
 RUN pnpm install --frozen-lockfile --prod --filter "@pleiades/genui-mcp..."
 
 # The Alpine minor is pinned on purpose, as in the images under source/.
-FROM node:26.13-alpine3.24 AS final
+FROM node:26.14-alpine3.24 AS final
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080
 EXPOSE 8080
