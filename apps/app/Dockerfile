@@ -1,7 +1,7 @@
 # Build context: the repository root (docker build -f apps/app/Dockerfile .).
 # The build output is plain JavaScript, so one stage serves every target architecture;
 # --platform=$BUILDPLATFORM keeps the build native on the build machine.
-FROM --platform=$BUILDPLATFORM node:26.13-alpine3.24 AS build
+FROM --platform=$BUILDPLATFORM node:26.14-alpine3.24 AS build
 WORKDIR /repo
 COPY . .
 # The build the sidebar of the app names: the workflow "Images" passes the version, the commit and the
@@ -21,7 +21,7 @@ RUN npm install --global --ignore-scripts "$(node --print 'require("./package.js
     APP_VERSION="$VERSION" APP_REVISION="$REVISION" APP_SOURCE="$SOURCE" APP_SHOWCASES="$SHOWCASES" pnpm --filter @pleiades/app build
 
 # The Alpine minor is pinned on purpose, as in the images under source/.
-FROM node:26.13-alpine3.24 AS final
+FROM node:26.14-alpine3.24 AS final
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080
 EXPOSE 8080
